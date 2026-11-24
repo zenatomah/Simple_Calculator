@@ -1,31 +1,30 @@
 package calculator.view; // This file belongs to the "view" package (the V in MVC)
- 
+
 import calculator.model.CalculatorModel; // the model we read from
 import calculator.model.Operator;        // to get the operator symbols for the buttons
 import calculator.observer.Observer;     // the interface this window implements
- 
-import javax.swing.BorderFactory;       // creates empty borders (padding)
-import javax.swing.JButton;             // a clickable button
-import javax.swing.JFrame;              // a window
-import javax.swing.JLabel;              // a piece of text on the screen
-import javax.swing.JPanel;              // a container that holds other components
-import javax.swing.SwingConstants;      // alignment constants such as RIGHT
-import java.awt.BorderLayout;           // layout: NORTH, CENTER, SOUTH...
-import java.awt.Color;                  // colors
-import java.awt.Dimension;              // a width and height in pixels
-import java.awt.Font;                   // fonts
-import java.awt.GridLayout;             // layout: a grid of equal cells
-import java.awt.event.ActionListener;   // "something that reacts to clicks"
-import java.util.ArrayList;             // resizable list
-import java.util.List;                  // general list type
- 
+import java.awt.BorderLayout;       // creates empty borders (padding)
+import java.awt.Color;             // a clickable button
+import java.awt.Dimension;              // a window
+import java.awt.Font;              // a piece of text on the screen
+import java.awt.GridLayout;              // a container that holds other components
+import java.awt.event.ActionListener;      // alignment constants such as RIGHT
+import java.util.ArrayList;           // layout: NORTH, CENTER, SOUTH...
+import java.util.List;                  // colors
+import javax.swing.BorderFactory;              // a width and height in pixels
+import javax.swing.JButton;                   // fonts
+import javax.swing.JFrame;             // layout: a grid of equal cells
+import javax.swing.JLabel;   // "something that reacts to clicks"
+import javax.swing.JPanel;             // resizable list
+import javax.swing.SwingConstants;                  // general list type
+
 /**
  * The calculator window. It only SHOWS data and FORWARDS clicks.
  * It never calculates anything.
  */
 // a window that is also an Observer
 public class CalculatorView extends JFrame implements Observer {
- 
+
     // where the text comes from
     private final CalculatorModel model;
     // top line (the expression)
@@ -38,7 +37,7 @@ public class CalculatorView extends JFrame implements Observer {
     private final Font resultFont = new Font("SansSerif", Font.BOLD, 30);
     // smaller font so error messages fit
     private final Font errorFont = new Font("SansSerif", Font.BOLD, 20);
- 
+
     /** Builds the window and registers it as an observer of the model. */
     public CalculatorView(CalculatorModel model) {
         super("Simple Calculator");                     // the window title
@@ -51,14 +50,14 @@ public class CalculatorView extends JFrame implements Observer {
         model.registerObserver(this);
         update();                                       // show the initial (empty) state
     }
- 
+
     /** Connects every button to the given listener (the controller). */
     public void addButtonListener(ActionListener listener) {
         for (JButton button : buttons) {         // for every button...
             button.addActionListener(listener);  // ...send its clicks to the listener
         }
     }
- 
+
     /** Called by the model after every change: redraw the two lines. */
     @Override
     public void update() {
@@ -71,7 +70,7 @@ public class CalculatorView extends JFrame implements Observer {
         // smaller text for errors so they fit
         resultLabel.setFont(model.hasError() ? errorFont : resultFont);
     }
- 
+
     private void buildLayout() {
         // ---- Display: two lines ----
         // smaller font for the top line
@@ -86,7 +85,7 @@ public class CalculatorView extends JFrame implements Observer {
         display.setPreferredSize(new Dimension(340, 110));
         display.add(expressionLabel);                                   // row 1: expression
         display.add(resultLabel);                                       // row 2: result
- 
+
         // ---- Buttons: a 4 x 4 grid ----
         String[] labels = {                                             // button texts, row by row
             "C", "DEL", Operator.DIVIDE.getSymbol(), Operator.MULTIPLY.getSymbol(),
@@ -100,24 +99,25 @@ public class CalculatorView extends JFrame implements Observer {
             // ...create a button and add it
             grid.add(createButton(label));
         }
- 
-        // ---- Last row: "0" and "=" (wider buttons) ----
-        JPanel lastRow = new JPanel(new GridLayout(1, 2, 6, 6));        // 1 row, 2 columns
+
+        // ---- Last row: "0", "==" and "=" ----
+        JPanel lastRow = new JPanel(new GridLayout(1, 3, 6, 6));        // 1 row, 3 columns
         lastRow.add(createButton("0"));                                 // left: 0
+        lastRow.add(createButton(CalculatorModel.COMPARE_SYMBOL));      // middle: == (compare)
         lastRow.add(createButton("="));                                 // right: =
- 
+
         // holds the grid and the last row
         JPanel keypad = new JPanel(new BorderLayout(6, 6));
         keypad.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));  // padding around the keypad
         keypad.add(grid, BorderLayout.CENTER);                          // grid in the middle
         keypad.add(lastRow, BorderLayout.SOUTH);                        // last row at the bottom
- 
+
         // layout of the whole window
         setLayout(new BorderLayout());
         add(display, BorderLayout.NORTH);                               // display at the top
         add(keypad, BorderLayout.CENTER);                               // keypad fills the rest
     }
- 
+
     private JButton createButton(String label) {
         JButton button = new JButton(label);                    // a button showing the label
         // the text the controller will receive
@@ -127,7 +127,7 @@ public class CalculatorView extends JFrame implements Observer {
         buttons.add(button);                                    // remember it for addButtonListener
         return button;                                          // give it back to the caller
     }
- 
+
     /** An empty JLabel shrinks to zero height, so we show a space instead of "". */
     private static String textOrSpace(String text) {
         return text.isEmpty() ? " " : text; // "" becomes " ", anything else stays the same
