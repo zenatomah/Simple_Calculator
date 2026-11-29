@@ -8,7 +8,7 @@ import java.awt.event.ActionListener;
 
 public class CalculatorController implements ActionListener {
  
-/// singltone
+/// singleton 
  private final CalculatorModel model = CalculatorModel.getInstance();
 
 
