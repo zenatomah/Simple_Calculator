@@ -1,27 +1,24 @@
-package calculator.controller; // This file belongs to the "controller" package (the C in MVC)
+package calculator.controller;
 
-import calculator.model.CalculatorModel; // the model we send actions to
-import calculator.model.Operator;        // to turn "+" into Operator.ADD
-import java.awt.event.ActionEvent;    // information about a click
-import java.awt.event.ActionListener; // "something that reacts to clicks"
+import calculator.model.CalculatorModel;
+import calculator.model.Operator;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-/**
- * Turns one button click into ONE call on the model.
- * It decides WHICH model method to call, never WHETHER the input is allowed.
- */
+
 public class CalculatorController implements ActionListener {
 
-    private final CalculatorModel model; // the model this controller talks to
+    private final CalculatorModel model;
 
-    /** @param model the calculator model (the Singleton) */
+    /**  (the Singleton) */
     public CalculatorController(CalculatorModel model) {
-        this.model = model; // remember the model
+        this.model = model;
     }
 
-    /** Swing calls this method automatically whenever a button is clicked. */
+    /** Swing calls this method automatically */
     @Override
     public void actionPerformed(ActionEvent e) {
-        handleCommand(e.getActionCommand()); // the action command is the button's text, e.g. "7"
+        handleCommand(e.getActionCommand());
     }
 
     /**
@@ -30,23 +27,19 @@ public class CalculatorController implements ActionListener {
      * @throws IllegalArgumentException if the command is unknown
      */
     public void handleCommand(String command) {
-        // one character and it is 0-9?
         if (command.length() == 1 && Character.isDigit(command.charAt(0))) {
-            model.appendDigit(command.charAt(0));                         // add the digit
-        } else if (command.equals(".")) {                                 // decimal point?
-            model.appendDecimalPoint();                                   // add the point
-        } else if (command.equals(CalculatorModel.COMPARE_SYMBOL)) {      // compare "=="?
-            model.appendComparison();                                     // start the right side
-        } else if (command.equals("=")) {                                 // equals?
-            model.calculate();                                            // calculate the result
-        } else if (command.equals("C")) {                                 // clear?
-            model.clear();                                                // empty everything
-        } else if (command.equals("DEL")) {                               // delete?
-            // remove the last character
+            model.appendDigit(command.charAt(0));
+        } else if (command.equals(".")) {
+            model.appendDecimalPoint();
+        } else if (command.equals(CalculatorModel.COMPARE_SYMBOL)) {
+            model.appendComparison();
+        } else if (command.equals("=")) {
+            model.calculate();
+        } else if (command.equals("C")) {
+            model.clear();
+        } else if (command.equals("DEL")) {
             model.backspace();
-        // otherwise it must be an operator
         } else {
-            // "+" -> Operator.ADD (throws if unknown)
             model.appendOperator(Operator.fromSymbol(command));
         }
     }
