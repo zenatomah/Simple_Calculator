@@ -7,13 +7,10 @@ import java.awt.event.ActionListener;
 
 
 public class CalculatorController implements ActionListener {
+ 
+/// singltone
+ private final CalculatorModel model = CalculatorModel.getInstance();
 
-    private final CalculatorModel model;
-
-    /**  (the Singleton) */
-    public CalculatorController(CalculatorModel model) {
-        this.model = model;
-    }
 
     /** Swing calls this method automatically */
     @Override
