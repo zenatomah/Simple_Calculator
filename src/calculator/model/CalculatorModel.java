@@ -186,7 +186,7 @@ public class CalculatorModel implements Subject {
         return text;
     }
 
-    /** @return the bottom line: the error message, the result ("true"/"false" for ==), or "" */
+
     public String getResultText() {
         if (hasError()) {
             return errorMessage;
@@ -194,12 +194,12 @@ public class CalculatorModel implements Subject {
         return showingResult ? resultText : "";
     }
 
-    /** @return true if an error message is shown */
+   
     public boolean hasError() {
         return !errorMessage.isEmpty();
     }
 
-    // ===================== Private helpers =====================
+  
 
     private void resetState() {
         tokens.clear();
@@ -245,7 +245,7 @@ public class CalculatorModel implements Subject {
         return number.replace(".", "").length();
     }
 
-    /** @return true if the last number is zero and comes right after "/" */
+   
     private boolean wouldDivideByZero() {
         if (tokens.size() < 2 || !lastTokenIsNumber()) {
             return false;
@@ -274,7 +274,7 @@ public class CalculatorModel implements Subject {
         return new Expression(numbers, ops);
     }
 
-    /** @return the number as plain text, e.g. "10" (never "1E+1") */
+
     private static String format(BigDecimal value) {
         return value.stripTrailingZeros().toPlainString();
     }
