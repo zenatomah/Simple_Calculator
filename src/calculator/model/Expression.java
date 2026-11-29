@@ -96,7 +96,6 @@ public final class Expression {
      * @return the value, rounded to at most 10 decimal places, without trailing zeros
      */
     public BigDecimal evaluate() {
-        // Pass 1: do every * and / from left to right; collect the results ("terms").
         List<BigDecimal> terms = new ArrayList<>();
         List<Operator> addOps = new ArrayList<>();
         BigDecimal current = operands.get(0);
@@ -113,7 +112,6 @@ public final class Expression {
         }
         terms.add(current);
 
-        // Pass 2: do every + and - from left to right.
         BigDecimal result = terms.get(0);
         for (int i = 0; i < addOps.size(); i++) {
             result = addOps.get(i).apply(result, terms.get(i + 1));

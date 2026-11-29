@@ -10,7 +10,7 @@ import java.util.List;
 public class CalculatorModel implements Subject {
 
   
-
+////////////////////////////// Singleton pattern
     private static CalculatorModel instance;
 
     private CalculatorModel() {
@@ -36,7 +36,7 @@ public class CalculatorModel implements Subject {
     private boolean showingResult = false;
 
    
-
+//////////////////////////////////// Observer pattern
     private final List<Observer> observers = new ArrayList<>();
 
     @Override
@@ -58,7 +58,7 @@ public class CalculatorModel implements Subject {
         }
     }
 
-    //  Actions (called by the Controller) 
+    //////////////////actions (called by the Controller) 
 
     
     public void appendDigit(char digit) {
